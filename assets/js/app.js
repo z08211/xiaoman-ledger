@@ -12,7 +12,14 @@ import { renderMe, renderPlatformsManage, renderCategoriesManage, renderBudget }
 const UNLOCK_KEY = 'xm_unlock';
 let pendingExternal = false;
 
+function registerSW() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
 async function boot() {
+  registerSW();
   applyBackground();
   try {
     await initStore();
